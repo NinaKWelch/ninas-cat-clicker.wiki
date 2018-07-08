@@ -293,6 +293,89 @@ Now the image of the cat changes when you click on the name in the list.
 
 *** 
 
+### Cat Name
+
+Let's display the name of the current cat.
+
+1. Store the `cat-name` element in `catsView.catNameItem`.
+
+2. Add the current cat's name to the `catsView.render` method.
+
+```
+var catsView = {
+
+	init: function() {
+        // store the DOM element for easy access later
+        this.catNameItem = document.querySelector('.cat-name');
+	},
+
+	render: function() {
+		// get the current cat object
+                this.catNameItem.textContent = currentCat.name;
+	}
+};
+```
+
+### Click counter
+
+Let's count how many times each cat's list item or image has been clicked.
+
+1. Add a `clickCounter` method to the `octopus` object.
+
+2. Tell it to render the current number of clicks
+
+```
+var octopus = {
+    // increments the counter for the currently-selected cat
+    clickCounter: function() {
+        model.currentCat.clicks++;
+        catsView.render();
+    }
+};
+```
+
+3. Store the `click-count` element in `catsView.countItem`.
+
+4. Add an event listener for the clicks into the `catsView.init` method.
+
+5. Tell `catsView.render` to show the current number of clicks 
+
+```
+var catsView = {
+	init: function() {
+                // store the DOM element for easy access later
+                this.countItem = document.querySelector('.click-count');
+
+                // on click, increment the current cat's counter
+                this.catImageItem.addEventListener('click', function(){
+                     octopus.clickCounter();
+                });
+	},
+
+	render: function() {
+		// get the current cat object
+                this.countItem.textContent = 'Total Clicks: ' + currentCat.clicks;
+	}
+};
+
+6. Add the click counter method also to the `catListView` event listener.
+
+```
+            item.addEventListener('click', (function(catCopy) {
+                return function() {
+                    octopus.setCurrentCat(catCopy);
+                    octopus.clickCounter();
+                    catsView.render();
+                };
+            })(cat));
+```
+
+It's ready!
+
+***
+
+***
+
 ## `premium-pro.css`
 
 ### Basic Styles
