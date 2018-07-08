@@ -375,6 +375,8 @@ It's ready!
 
 ***
 
+![](http://res.cloudinary.com/ninaw/image/upload/v1531047235/cat-clicker_2_fzh8po.png)
+
 ***
 
 ## `premium-pro.css`
@@ -406,6 +408,7 @@ body {
 .cat-list li {
 	display: inline-block;
 	padding: 1em;
+        cursor: pointer;
 }
 ```
 
@@ -420,7 +423,7 @@ body {
 
 .cat-img {
 	width: 100%;
-
+        cursor: pointer;
 }
 
 .cat-name {
