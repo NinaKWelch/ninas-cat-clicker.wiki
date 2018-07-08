@@ -357,6 +357,7 @@ var catsView = {
                 this.countItem.textContent = 'Total Clicks: ' + currentCat.clicks;
 	}
 };
+```
 
 6. Add the click counter method also to the `catListView` event listener.
 
